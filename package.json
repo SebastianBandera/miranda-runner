@@ -1,0 +1,86 @@
+{
+  "name": "miranda-runner",
+  "displayName": "Miranda runner",
+  "description": "Miranda Runner aims to provide an easy way to run Miranda code independently from the host machine configuration by using Docker.",
+  "version": "1.0.0",
+  "publisher": "SebastianBandera",
+  "icon": "resources/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SebastianBandera/miranda-runner"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "miranda",
+    "functional",
+    "docker",
+    "runner",
+    "compiler",
+    "language"
+  ],
+  "activationEvents": [
+    "onLanguage:miranda"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "miranda",
+        "aliases": [
+          "Miranda"
+        ],
+        "extensions": [
+          ".mir"
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "miranda.run",
+        "title": "Run Miranda",
+        "icon": "$(play)"
+      },
+      {
+        "command": "miranda.reset",
+        "title": "Reset Miranda",
+        "icon": "$(stop)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "miranda.run",
+        "key": "f5",
+        "when": "editorTextFocus && editorLangId == miranda"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "miranda.run",
+          "when": "editorLangId == miranda",
+          "group": "navigation@1"
+        },
+        {
+          "command": "miranda.reset",
+          "when": "editorLangId == miranda",
+          "group": "navigation@2"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  }
+}

@@ -1,0 +1,12 @@
+|| List length
+len [] = 0
+len (x:xs) = 1 + len xs
+
+|| Count occurrences
+count n [] = 0
+count n (n:xs) = 1 + count n xs
+count n (x:xs) = count n xs
+
+|| Append element to end
+append [] n = [n]
+append (x:xs) n = x : append xs n
